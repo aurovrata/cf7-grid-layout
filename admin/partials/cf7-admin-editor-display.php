@@ -31,7 +31,7 @@ else do_action( 'load-toplevel_page_wpcf7' );
 
   <div id="contact-form-editor">
     <div class="loading-screen"><h2><?= __('Loading form editor ...','cf7-grid-layout')?><span class="spinner"></span></h2></div>
-    <div class="keyboard-interaction"><?php echo sprintf( esc_html( __cf7sg( '%s keys switch panels') ), '<span class="dashicons dashicons-leftright"></span>' ); ?></div>
+    <div class="keyboard-interaction"><?php echo sprintf( esc_html( _cf7sg( '%s keys switch panels') ), '<span class="dashicons dashicons-leftright"></span>' ); ?></div>
 
   <?php
 
@@ -41,13 +41,13 @@ else do_action( 'load-toplevel_page_wpcf7' );
   	if ( current_user_can( 'wpcf7_edit_contact_form', $post_id ) ) {
   		$panels = array(
   			'form-panel' => array(
-  				'title' => __cf7sg( 'Form' ),
+  				'title' => _cf7sg( 'Form' ),
   				'callback' => array($this, 'grid_editor_panel') ),
   			'mail-panel' => array(
-  				'title' => __cf7sg( 'Mail' ),
+  				'title' => _cf7sg( 'Mail' ),
   				'callback' => 'wpcf7_editor_panel_mail' ),
   			'messages-panel' => array(
-  				'title' => __cf7sg( 'Messages' ),
+  				'title' => _cf7sg( 'Messages' ),
   				'callback' => 'wpcf7_editor_panel_messages' ) );
 
   		$additional_settings = trim( $cf7_form->prop( 'additional_settings' ) );
@@ -58,9 +58,9 @@ else do_action( 'load-toplevel_page_wpcf7' );
   		$panels['additional-settings-panel'] = array(
   			'title' => $additional_settings
   				? sprintf(
-  					__cf7sg( 'Additional Settings (%d)' ),
+  					_cf7sg( 'Additional Settings (%d)' ),
   					$additional_settings )
-  				: __cf7sg( 'Additional Settings' ),
+  				: _cf7sg( 'Additional Settings' ),
   			'callback' => 'wpcf7_editor_panel_additional_settings' );
   	}
     /**

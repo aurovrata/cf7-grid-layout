@@ -455,8 +455,8 @@ class Cf7_Grid_Layout_Admin {
 
     $hook = add_submenu_page(
       'wpcf7',
-      __cf7sg( 'Edit Contact Form'),
-      __cf7sg( 'Add New'),
+      _cf7sg( 'Edit Contact Form'),
+      _cf7sg( 'Add New'),
       'wpcf7_edit_contact_forms',
       'post-new.php?post_type=wpcf7_contact_form'
     );
@@ -790,14 +790,14 @@ class Cf7_Grid_Layout_Admin {
     //add_meta_box( string $id, string $title, callable $callback, string $screen, string $context, string $priority, array $callback_args)
     if( post_type_exists( $this->cf7_post_type() ) ) {
       add_meta_box( 'meta-box-main-cf7-editor',
-        __cf7sg( 'Edit Contact Form' ),
+        _cf7sg( 'Edit Contact Form' ),
         array($this , 'main_editor_metabox_display'),
         $this->cf7_post_type(),
         'normal',
         'high'
       );
       add_meta_box( 'meta-box-cf7-info',
-        __cf7sg( 'Information' ),
+        _cf7sg( 'Information' ),
         array($this , 'info_metabox_display'),
         $this->cf7_post_type(),
         'side',
@@ -1619,29 +1619,7 @@ class Cf7_Grid_Layout_Admin {
     ob_end_clean();
     return $pointers;
   }
-  /**
-  * Rest meta_caps for better fine tuning of user caps.
-  * hooked to 'wpcf7_map_meta_cap'.
-  *@since 3.0.0
-  *@param array $caps key->value pairs of capabilities.
-  *@return array key->value pairs of capabilities.
-  */
-  public function reset_meta_cap($caps){
-    return array(
-      'wpcf7_read_contact_form'=>'read_post',
-      'wpcf7_edit_contact_form' =>'edit_post',
-      'wpcf7_edit_contact_forms' => 'edit_posts',
-      'wpcf7_edit_others_contact_forms'=>'edit_others_posts',
-      'wpcf7_edit_published_contact_forms'=>'edit_published_posts',
-      'wpcf7_delete_contact_form'=>'delete_post',
-      'wpcf7_delete_contact_forms'=>'delete_posts',
-      'wpcf7_delete_published_contact_forms'=>'delete_published_posts',
-      'wpcf7_delete_others_contact_forms'=>'delete_others_posts',
-      'wpcf7_publish_contact_forms'=>'publish_posts',
-      'wpcf7_publish_contact_forms'=>'read_private_posts',
-      'wpcf7_submit'=>'read', /** @since 3.2.1 to fix subscribers_only. */
-    );
-  }
+  
   /**
   * CF7 plugin by default sets form post status to 'publish' regardless of user capability.
   * This functions rectifies this.   Hooked to 'wp_insert_post_data'.

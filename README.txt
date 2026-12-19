@@ -4,8 +4,8 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: contact form 7 extension, form builder, multi-step form, repetitive fields, 
 Requires at least: 4.7
 Requires PHP: 8.3
-Tested up to: 7.0.4
-Stable tag: 4.19.0
+Tested up to: 7.2.0
+Stable tag: 4.20.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -355,6 +355,9 @@ For JavaScript helper codes, paste them in your `<theme folder>/js/<form-unique-
 24. (24) Redirect your form on submission to one of your existing pages and retrieve the submitted values from a transient field.
 
 == Changelog ==
+= 4.20.0 =
+* removal of functionality resetting the CF7 `meta_cap`.  This can still be achieved by users using the `wpcf7_map_meta_cap` filter.
+* fix single file fields handling in tabs. 
 = 4.19.0 =
 * fix SWV issue to change of library in CF7 plugin.
 = 4.18.0 =

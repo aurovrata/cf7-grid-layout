@@ -2,7 +2,7 @@
 global $post, $pagenow;
 $cf7_key = $post->post_name;
  ?>
-<h2><?php echo esc_html( __cf7sg( 'Form' ) ); ?></h2>
+<h2><?php echo esc_html( _cf7sg( 'Form' ) ); ?></h2>
 <div id="top-tags" class="cf7-tag-generators">
 <?php
   $tag_generator = WPCF7_TagGenerator::get_instance();

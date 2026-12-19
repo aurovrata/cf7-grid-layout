@@ -23,7 +23,7 @@
     <table  class="form-table">
       <tbody>
         <tr>
-      	<th scope="row"><label for="<?= esc_attr( $args['content'] . '-name' ); ?>"><?= esc_html( __cf7sg( 'Name' ) ); ?></label></th>
+      	<th scope="row"><label for="<?= esc_attr( $args['content'] . '-name' ); ?>"><?= esc_html( _cf7sg( 'Name' ) ); ?></label></th>
       	<td><input type="text" name="name" class="tg-name oneline" id="<?= esc_attr( $args['content'] . '-name' ); ?>" /></td>
       	</tr>
         <tr>
@@ -303,7 +303,7 @@
   <input type="text" name="<?=$tag_id?>" class="tag code" readonly="readonly" onfocus="this.select()" />
 
   <div class="submitbox ">
-      <input type="button" class="button button-primary insert-tag" value="<?= esc_attr( __cf7sg( 'Insert Tag' ) ); ?>" />
+      <input type="button" class="button button-primary insert-tag" value="<?= esc_attr( _cf7sg( 'Insert Tag' ) ); ?>" />
   </div>
 
   <br class="clear" />

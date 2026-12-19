@@ -226,8 +226,6 @@ class Cf7_Grid_Layout {
 		$this->loader->add_filter( 'wpcf7_default_template', $plugin_admin, 'default_cf7_form', 5, 2 );
 		/** NB @since 2.6.0*/
 		$this->loader->add_filter( 'wpcf7_messages', $plugin_admin, 'disabled_message', 5, 2 );
-		/** NB @since 3.0.0 */
-		$this->loader->add_filter( 'wpcf7_map_meta_cap', $plugin_admin, 'reset_meta_cap', 5, 1 );
 		// make sure users that cannot publish forms are set to pending.
 		$this->loader->add_filter( 'wp_insert_post_data', $plugin_admin, 'pending_for_review', 10, 2 );
 		// add all form capabilities to editor role.

@@ -261,9 +261,9 @@ if ( ! class_exists( 'CF7SG_WP_Post_Table' ) ) {
 		 */
 		public function add_cf7_sub_menu() {
 			// remove_submenu_page( $menu_slug, $submenu_slug );
-			remove_submenu_page( 'wpcf7', 'wpcf7' );
+			// remove_submenu_page( 'wpcf7', 'wpcf7' );
 			$hook = add_submenu_page(
-				'wpcf7',
+				'wpcf7-dashboard',
 				__( 'Edit Form Types', 'cf7-grid-layout' ),
 				__( 'Form Types', 'cf7-grid-layout' ),
 				'wpcf7_read_contact_forms',
@@ -271,7 +271,7 @@ if ( ! class_exists( 'CF7SG_WP_Post_Table' ) ) {
 			);
 			/** @since 4.0.0 helper sub-menu */
 			$hook = add_submenu_page(
-				'wpcf7',
+				'wpcf7-dashboard',
 				__( 'Smart Grid Helper Tutorials ', 'cf7-grid-layout' ),
 				__( 'Tutorials', 'cf7-grid-layout' ),
 				'wpcf7_read_contact_forms',
@@ -296,7 +296,7 @@ if ( ! class_exists( 'CF7SG_WP_Post_Table' ) ) {
 		public function change_cf7_submenu_order( $menu_ord ) {
 			global $submenu;
 			// Enable the next line to see all menu orders
-			if ( ! isset( $submenu['wpcf7'] ) ) {
+			if ( ! isset( $submenu['wpcf7-dashboard'] ) ) {
 				return $menu_ord;
 			}
 			// debug_msg($submenu['wpcf7']);
@@ -305,7 +305,7 @@ if ( ! class_exists( 'CF7SG_WP_Post_Table' ) ) {
 			}
 			$arr = array();
 			// debug_msg($submenu['wpcf7']);
-			foreach ( $submenu['wpcf7'] as $menu ) {
+			foreach ( $submenu['wpcf7-dashboard'] as $menu ) {
 				switch ( $menu[2] ) {
 					case 'cf7_post': // do nothing, we hide this submenu
 						$arr[] = $menu;
@@ -319,7 +319,7 @@ if ( ! class_exists( 'CF7SG_WP_Post_Table' ) ) {
 						break;
 				}
 			}
-			$submenu['wpcf7'] = $arr;
+			$submenu['wpcf7-dashboard'] = $arr;
 			return $menu_ord;
 		}
 		/**
@@ -404,7 +404,7 @@ if ( ! class_exists( 'CF7SG_WP_Post_Table' ) ) {
 					$actions['copy'] = sprintf(
 						'<a href="%1$s">%2$s</a>',
 						esc_url( $copy_link ),
-						esc_html( __cf7sg( 'Duplicate' ) )
+						esc_html( _cf7sg( 'Duplicate' ) )
 					);
 				}
 			}

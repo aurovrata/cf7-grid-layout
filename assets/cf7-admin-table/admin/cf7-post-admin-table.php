@@ -404,7 +404,7 @@ if ( ! class_exists( 'Cf7_WP_Post_Table' ) ) {
 					$actions['copy'] = sprintf(
 						'<a href="%1$s">%2$s</a>',
 						esc_url( $copy_link ),
-						esc_html( __cf7sg( 'Duplicate' ) )
+						esc_html( _cf7sg( 'Duplicate' ) )
 					);
 				}
 			}

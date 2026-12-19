@@ -36,7 +36,7 @@ $path = plugin_dir_url(__FILE__).'/images/';
         </li>
       </ul>
       <p class="intro">
-        For more information reach out to <u style="color:blue">vrata at syllogic dot in</u>.
+        For more information reach out to <u style="color:blue">vrata at digital-tiff.in</u>.
       </p>
     </div>
     <div class="columns one-third">

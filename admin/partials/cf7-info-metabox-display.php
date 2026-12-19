@@ -7,9 +7,9 @@ if(!empty($post)){
 <label for="post_name"><?=__('Form key','cf7-grid-layout')?></label>
 <input name="post_name" size="13" id="post_name" value="<?php echo $slug?>" type="text" />
 <p>
-  <a href="<?= __cf7sg( 'https://contactform7.com/docs/' )?>"><?= __cf7sg( 'Docs' )?></a>&nbsp;
-  <a href="<?= __cf7sg( 'https://contactform7.com/faq/' )?>"><?= __cf7sg( 'FAQ' )?></a>&nbsp;
-  <a href="<?= __cf7sg( 'https://contactform7.com/support/' )?>"><?= __cf7sg( 'Support' )?></a>
+  <a href="<?= _cf7sg( 'https://contactform7.com/docs/' )?>"><?= _cf7sg( 'Docs' )?></a>&nbsp;
+  <a href="<?= _cf7sg( 'https://contactform7.com/faq/' )?>"><?= _cf7sg( 'FAQ' )?></a>&nbsp;
+  <a href="<?= _cf7sg( 'https://contactform7.com/support/' )?>"><?= _cf7sg( 'Support' )?></a>
 </p>
 <?php /** @since 4.3.0 preview link */
 $preview_id = get_post_meta($post->ID, '_cf7sg_form_page',true);

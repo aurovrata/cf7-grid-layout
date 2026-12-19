@@ -880,7 +880,9 @@ class Cf7_Grid_Layout_Public {
 						}
 					} else {
 						if ( ! empty( $toggle ) ) {
-							$data[ $field_name ] = $this->is_submitted( $toggle ) ? $this->get_field_value( $field_name, $field_type, $tag ) : null;
+							// wpg_debug($tag,"toggle field:($field_name)");
+							// wpg_debug($this->is_submitted( $toggle ), 'submitted:');
+							$data[ $field_name ] = $this->is_submitted( $toggle ) ? $this->get_field_value( $field_name, $tag['basetype'], $tag ) : null;
 						} else {
 							$data[ $field_name ] = $this->get_field_value( $field_name, $tag['basetype'], $tag );
 						}
@@ -1023,11 +1025,12 @@ class Cf7_Grid_Layout_Public {
 	private function get_field_value( $field_name, $field_type, $field_tag ) {
 		$value = '';
 		if ( 'file' == $field_type ) { /** NB @since 4.9.0 handle files in posted data due to CF7 5.4 changes */
+			// wpg_debug($_FILES[ $field_name ], "file value: $field_name");
 			if ( empty( $_FILES[ $field_name ] ) ) {
 				return;
 			}
 			$file = $_FILES[ $field_name ];
-
+			$uploaded_files = array();
 			$args  = array(
 				'tag'       => $field_tag,
 				'name'      => $field_name,
@@ -1035,11 +1038,15 @@ class Cf7_Grid_Layout_Public {
 				'filetypes' => $field_tag->get_option( 'filetypes' ),
 				'limit'     => $field_tag->get_limit_option(),
 			);
-			$value = wpcf7_unship_uploaded_file( $file, $args );
+			$value = wpcf7_unship_uploaded_file( $file, $args, $uploaded_files );
+
 			if ( is_wp_error( $value ) ) {
 				$this->file_wp_errors[ $field_name ] = $value;
 				$value                               = '';
+			}else{
+				$value = $uploaded_files;
 			}
+			// wpg_debug($uploaded_files, $field_name);
 		} else {
 			$pipes = $field_tag->pipes;
 

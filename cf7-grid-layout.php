@@ -11,7 +11,7 @@
  * Plugin URI:        https://wordpress.org/plugins/cf7-grid-layout/
  * GitHub Plugin URI: https://github.com/aurovrata/cf7-grid-layout
  * Description:       Enabled responsive grid layout designs for Contact Form 7 forms.
- * Version:           4.19.0
+ * Version:           4.20.0
  * Author:            Aurovrata V.
  * Author URI:        https://profiles.wordpress.org/aurovrata
  * License:           GPL-2.0+
@@ -19,6 +19,7 @@
  * Text Domain:       cf7-grid-layout
  * Domain Path:       /languages
  */
+
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die;
@@ -31,15 +32,17 @@ $smart_grid_plugin_data = get_file_data(
 );
 define( 'CF7_GRID_VERSION', $smart_grid_plugin_data['Version'] );
 
-if(! defined('WPCF7_AUTOP') ) define('WPCF7_AUTOP', false);
+if ( ! defined( 'WPCF7_AUTOP' ) ) {
+	define( 'WPCF7_AUTOP', false );
+}
 
 
 /** @since 2.6.0, NOTIFY USERS of forms requiring udpates */
-define( 'CF7SG_VERSION_FORM_UPDATE', '4.11.0');
+define( 'CF7SG_VERSION_FORM_UPDATE', '4.11.0' );
 /** @since 4.4.0, Translated locales */
-define( 'CF7SG_TRANSLATED_VERSION', '4.4.0');
+define( 'CF7SG_TRANSLATED_VERSION', '4.4.0' );
 /** @since 4.14.1 Major code update, upgrade requires testing */
-define( 'CF7SG_MAJOR_UPDATE_VERSION', '4.14.0');
+define( 'CF7SG_MAJOR_UPDATE_VERSION', '4.14.0' );
 
 /**
  * The code that runs during plugin activation.
@@ -78,13 +81,17 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-cf7-grid-layout.php';
  * @since    1.0.0
  */
 function run_cf7_grid_layout() {
-	$plugin = new Cf7_Grid_Layout(CF7_GRID_VERSION);
+	$plugin = new Cf7_Grid_Layout( CF7_GRID_VERSION );
 	$plugin->run();
 
 }
 run_cf7_grid_layout();
 
-//get cf7 translation strings.
-function __cf7sg($string){
-  return __($string, 'contact-form-7');
+/**
+ * Get cf7 translation strings.
+ * @param string $string translation string.
+ * @return string translation
+ */
+function _cf7sg( $string ) {
+	return __( $string, 'contact-form-7' );
 }
